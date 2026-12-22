@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills pra deixar seu site profissional</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=Doto:wght@700&family=JetBrains+Mono:wght@500;700&display=swap');
+:root{--azul:#0057B8;--laranja:#FF6B2B;--rosa:#FF3E8A;--bg:#F4F6F9;--card:#FFFFFF;--ink:#16202B;--slate:#4A5A6C;--line:#E1E7EE;--code:#0E1622;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px;}
+h1,h2,h3{font-family:'Chakra Petch',sans-serif;letter-spacing:-.01em;}
+
+.tri{display:flex;gap:5px;margin-bottom:20px;}
+.tri span{height:5px;width:26px;border-radius:3px;}
+.tri span:nth-child(1){background:var(--azul);}.tri span:nth-child(2){background:var(--laranja);}.tri span:nth-child(3){background:var(--rosa);width:14px;}
+
+header.hero{padding:56px 0 34px;}
+.hero .eyebrow{font-family:'Doto',monospace;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--azul);margin-bottom:14px;}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:700;margin-bottom:16px;}
+.hero h1 b{color:var(--azul);}
+.hero p{font-size:18px;color:var(--slate);max-width:60ch;margin-bottom:26px;}
+.howbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(22,32,43,.06);padding:20px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.howbox .t{flex:1;min-width:240px;}
+.howbox .t b{font-family:'Chakra Petch';}
+.count{display:inline-block;font-family:'Doto',monospace;font-weight:700;color:var(--laranja);}
+.copyall{background:var(--azul);color:#fff;border:none;border-radius:9px;padding:14px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:'Inter';box-shadow:0 8px 20px rgba(0,87,184,.22);transition:transform .12s ease;}
+.copyall:hover{transform:translateY(-2px);}
+
+.group{padding:20px 0 10px;}
+.group .glabel{font-family:'Doto',monospace;font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--laranja);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.group .glabel::after{content:"";flex:1;height:1px;background:var(--line);}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.skill{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(22,32,43,.05);padding:20px;display:flex;flex-direction:column;}
+.skill .nm{font-family:'Chakra Petch';font-weight:700;font-size:18px;color:var(--azul);word-break:break-word;}
+.skill.o .nm{color:var(--laranja);} .skill.r .nm{color:var(--rosa);}
+.skill .ds{font-size:14px;color:var(--slate);margin:6px 0 14px;flex:1;}
+.cmdrow{display:flex;align-items:stretch;gap:8px;min-width:0;}
+.cmd{flex:1;min-width:0;background:var(--code);color:#DCE6F2;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11.5px;border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap;}
+.cmd .p{color:#6E86A6;}
+.copy{background:var(--ink);color:#fff;border:none;border-radius:8px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer;font-family:'Inter';white-space:nowrap;transition:background .15s;}
+.copy:hover{background:var(--azul);}
+.copy.ok{background:#1E9E5A;}
+
+.use{margin-top:30px;background:var(--ink);color:#fff;border-radius:16px;padding:30px;}
+.use .doto{font-family:'Doto',monospace;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7FA8D8;margin-bottom:8px;}
+.use h2{font-size:24px;font-weight:700;margin-bottom:10px;}
+.use p{color:rgba(255,255,255,.82);font-size:15px;max-width:60ch;}
+.use .ex{margin-top:16px;background:rgba(255,255,255,.06);border-left:3px solid var(--laranja);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;color:#EAF1FB;}
+
+footer{margin:44px 0 30px;display:flex;align-items:center;gap:8px;color:var(--slate);font-weight:600;font-size:13px;}
+footer .dots{display:inline-flex;gap:4px;} footer .dots i{width:7px;height:7px;border-radius:50%;display:block;}
+footer .dots i:nth-child(1){background:var(--azul);}footer .dots i:nth-child(2){background:var(--laranja);}footer .dots i:nth-child(3){background:var(--rosa);}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.25);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+@media (max-width:720px){.grid{grid-template-columns:1fr;}}
+</style></head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="tri"><span></span><span></span><span></span></div>
+  <div class="eyebrow">skills no claude code</div>
+  <h1>As skills que deixam seu site <b>profissional</b></h1>
+  <p>Cada uma resolve uma parte do site: visual, código, texto, SEO, imagem, qualidade, teste, publicação e segurança. Você instala as que quiser e o Claude usa na hora certa. Copie o comando e cole no terminal.</p>
+  <div class="howbox">
+    <div class="t"><b>Quer todas de uma vez?</b> <span class="count" id="count"></span><br><span style="color:var(--slate);font-size:14px;">Copia o pacote completo e cola no terminal do Claude Code.</span></div>
+    <button class="copyall" onclick="copyAll()">Copiar todos os comandos</button>
+  </div>
+</header>
+
+<section class="group">
+  <div class="glabel">Visual e identidade</div>
+  <div class="grid">
+    <div class="skill o"><div class="nm">frontend-design</div><div class="ds">Faz o Claude escolher um visual com personalidade, em vez de cara de template.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add anthropics/skills --skill frontend-design"><span class="p">npx skills add</span> anthropics/skills --skill frontend-design</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill o"><div class="nm">theme-factory</div><div class="ds">Aplica uma paleta e uma tipografia consistentes no site todo.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add anthropics/skills --skill theme-factory"><span class="p">npx skills add</span> anthropics/skills --skill theme-factory</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill r"><div class="nm">acabamento-de-site</div><div class="ds">Cria do zero ou dá acabamento com 15 referências, em 8 passos. Esta é a nossa.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add moniquewinternet-byte/skills --skill acabamento-de-site"><span class="p">npx skills add</span> moniquewinternet-byte/skills --skill acabamento-de-site</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill o"><div class="nm">frontend-ui-engineering</div><div class="ds">Interface responsiva e acessível, num nível de produção.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill frontend-ui-engineering"><span class="p">npx skills add</span> addyosmani/agent-skills --skill frontend-ui-engineering</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill o"><div class="nm">web-artifacts-builder</div><div class="ds">Monta interface moderna com componentes prontos (React, Tailwind, shadcn).</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add anthropics/skills --skill web-artifacts-builder"><span class="p">npx skills add</span> anthropics/skills --skill web-artifacts-builder</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill o"><div class="nm">web-design-engineer</div><div class="ds">Monta páginas, dashboards e protótipos visuais bem acabados.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add ConardLi/garden-skills --skill web-design-engineer"><span class="p">npx skills add</span> ConardLi/garden-skills --skill web-design-engineer</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+  </div>
+</section>
+
+<section class="group">
+  <div class="glabel">Código e componentes</div>
+  <div class="grid">
+    <div class="skill"><div class="nm">vercel-composition-patterns</div><div class="ds">Componentes bem estruturados, que dá pra reaproveitar sem bagunçar o código.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns"><span class="p">npx skills add</span> vercel-labs/agent-skills --skill vercel-composition-patterns</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">building-components</div><div class="ds">Cria componentes acessíveis e reaproveitáveis, com tokens e documentação.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel/components.build --skill building-components"><span class="p">npx skills add</span> vercel/components.build --skill building-components</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">vercel-react-best-practices</div><div class="ds">Deixa o código rápido e correto, não só bonito por fora.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices"><span class="p">npx skills add</span> vercel-labs/agent-skills --skill vercel-react-best-practices</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">api-and-interface-design</div><div class="ds">Desenha a API e as conexões, quando o site tem parte de dados ou backend.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill api-and-interface-design"><span class="p">npx skills add</span> addyosmani/agent-skills --skill api-and-interface-design</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+  </div>
+</section>
+
+<section class="group">
+  <div class="glabel">Movimento e texto</div>
+  <div class="grid">
+    <div class="skill"><div class="nm">vercel-react-view-transitions</div><div class="ds">Animação suave nas trocas de tela, sem exagero.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions"><span class="p">npx skills add</span> vercel-labs/agent-skills --skill vercel-react-view-transitions</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">writing-guidelines</div><div class="ds">Revisa o texto do site pra ficar claro e no tom certo.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel-labs/agent-skills --skill writing-guidelines"><span class="p">npx skills add</span> vercel-labs/agent-skills --skill writing-guidelines</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+  </div>
+</section>
+
+<section class="group">
+  <div class="glabel">SEO, imagem e acessibilidade</div>
+  <div class="grid">
+    <div class="skill r"><div class="nm">react-seo-skills</div><div class="ds">Deixa o site achável no Google e nas IAs: metadados, sitemap, dados estruturados.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add daniel-amekpoagbe/react-seo-skills --skill react-seo-skills"><span class="p">npx skills add</span> daniel-amekpoagbe/react-seo-skills --skill react-seo-skills</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill r"><div class="nm">canvas-design</div><div class="ds">Cria arte e imagem (pôster, capa, visual) em PNG e PDF.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add anthropics/skills --skill canvas-design"><span class="p">npx skills add</span> anthropics/skills --skill canvas-design</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">web-design-guidelines</div><div class="ds">Confere o site em 100+ regras de acessibilidade e experiência.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel-labs/agent-skills --skill web-design-guidelines"><span class="p">npx skills add</span> vercel-labs/agent-skills --skill web-design-guidelines</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">security-and-hardening</div><div class="ds">Protege o site: dados do usuário, formulário e integrações.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill security-and-hardening"><span class="p">npx skills add</span> addyosmani/agent-skills --skill security-and-hardening</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+  </div>
+</section>
+
+<section class="group">
+  <div class="glabel">Qualidade e manutenção</div>
+  <div class="grid">
+    <div class="skill"><div class="nm">code-review-and-quality</div><div class="ds">Revisa o código antes de publicar, olhando várias dimensões.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill code-review-and-quality"><span class="p">npx skills add</span> addyosmani/agent-skills --skill code-review-and-quality</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">debugging-and-error-recovery</div><div class="ds">Quando algo quebra, acha a causa raiz em vez de ficar chutando.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill debugging-and-error-recovery"><span class="p">npx skills add</span> addyosmani/agent-skills --skill debugging-and-error-recovery</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">code-simplification</div><div class="ds">Deixa o código mais limpo e fácil de mexer, sem mudar o que ele faz.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill code-simplification"><span class="p">npx skills add</span> addyosmani/agent-skills --skill code-simplification</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">git-workflow-and-versioning</div><div class="ds">Salva versões do site pra você não perder o trabalho se algo quebrar.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill git-workflow-and-versioning"><span class="p">npx skills add</span> addyosmani/agent-skills --skill git-workflow-and-versioning</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+  </div>
+</section>
+
+<section class="group">
+  <div class="glabel">Performance, teste e publicação</div>
+  <div class="grid">
+    <div class="skill"><div class="nm">performance-optimization</div><div class="ds">Mede e melhora a velocidade do site, mira os Core Web Vitals.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill performance-optimization"><span class="p">npx skills add</span> addyosmani/agent-skills --skill performance-optimization</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">vercel-optimize</div><div class="ds">Auditoria de performance e custo num site já publicado na Vercel.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel-labs/agent-skills --skill vercel-optimize"><span class="p">npx skills add</span> vercel-labs/agent-skills --skill vercel-optimize</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">webapp-testing</div><div class="ds">Testa o site clicando de verdade, acha erro antes do seu cliente achar.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add anthropics/skills --skill webapp-testing"><span class="p">npx skills add</span> anthropics/skills --skill webapp-testing</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">deploy-to-vercel</div><div class="ds">Publica o site e te devolve o link, é só pedir.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add vercel-labs/agent-skills --skill deploy-to-vercel"><span class="p">npx skills add</span> vercel-labs/agent-skills --skill deploy-to-vercel</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+    <div class="skill"><div class="nm">shipping-and-launch</div><div class="ds">Checklist de pré-lançamento antes de colocar no ar.</div>
+      <div class="cmdrow"><div class="cmd" data-cmd="npx skills add addyosmani/agent-skills --skill shipping-and-launch"><span class="p">npx skills add</span> addyosmani/agent-skills --skill shipping-and-launch</div><button class="copy" onclick="cp(this)">copiar</button></div></div>
+  </div>
+</section>
+
+<section class="use">
+  <div class="doto">depois de instalar</div>
+  <h2>É só pedir o site pro Claude</h2>
+  <p>Você não precisa saber qual skill é qual. Instala as que quiser e escreve o que precisa. O Claude puxa a certa na hora.</p>
+  <div class="ex">"Cria um site pra minha loja de brigadeiro, clima aconchegante, com os sabores e um botão de pedido no WhatsApp."</div>
+</section>
+
+<div style="margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--laranja);border-radius:12px;padding:18px 20px;">
+  <div style="font-family:'Doto',monospace;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--laranja);margin-bottom:7px;">se aparecer "risco médio", pode ficar tranquilo</div>
+  <p style="font-size:14px;color:var(--slate);margin:0;">Na instalação, a <b>writing-guidelines</b> e a <b>web-design-guidelines</b> podem aparecer como risco médio. As duas são oficiais da Vercel, e o aviso vem de uma dependência com correção pendente, não de algo perigoso no seu computador. Elas ficaram de propósito, porque cuidam da acessibilidade e da revisão do texto. Se preferir, dá pra pular essas duas.</p>
+</div>
+
+<footer><span class="dots"><i></i><i></i><i></i></span><span>@moniquetecnologia · tecnologia na prática. resultados na vida.</span></footer>
+</div>
+
+<div class="toast" id="toast">copiado</div>
+<script>
+var CMDS=[].map.call(document.querySelectorAll('.cmd'),function(c){return c.dataset.cmd;});
+document.getElementById('count').textContent='('+CMDS.length+' skills)';
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},1400);}
+function cp(btn){var cmd=btn.parentElement.querySelector('.cmd').dataset.cmd;navigator.clipboard.writeText(cmd).then(function(){var o=btn.textContent;btn.textContent='copiado';btn.classList.add('ok');toast('comando copiado');setTimeout(function(){btn.textContent=o;btn.classList.remove('ok');},1400);});}
+function copyAll(){navigator.clipboard.writeText(CMDS.join('\n')).then(function(){toast('todos os comandos copiados');});}
+</script>
+</body></html>
